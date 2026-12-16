@@ -1,0 +1,194 @@
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Estilos base de los Rótulos en Vista Previa */
+        .rotulo-card {
+            background: white;
+            border: 3px solid #000;
+            color: #000;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* Formato Vista Previa: A4 (2 por hoja - Grandes) */
+        .preview-a4-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        
+        .preview-a4-2 .rotulo-card {
+            min-height: 360px;
+            padding: 1.25rem;
+        }
+
+        /* Formato Vista Previa: A4 (4 por hoja - Compactos) */
+        .preview-a4-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .preview-a4-4 .rotulo-card {
+            min-height: 290px;
+            padding: 0.9rem;
+        }
+        .preview-a4-4 .titulo-cliente { font-size: 1.35rem !important; line-height: 1.15 !important; }
+        .preview-a4-4 .titulo-destino { font-size: 1.15rem !important; line-height: 1.15 !important; }
+        .preview-a4-4 .badge-bulto { font-size: 1.35rem !important; padding: 0.25rem 0.6rem !important; }
+        .preview-a4-4 .texto-contenido { font-size: 0.95rem !important; }
+
+        /* Formato Vista Previa: Térmica 10x15 cm */
+        .preview-termica {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .preview-termica .rotulo-card {
+            width: 380px;
+            min-height: 560px;
+            padding: 1.15rem;
+        }
+
+        /* Guías de corte visuales en pantalla para A4 */
+        .cut-guide-wrapper {
+            position: relative;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* =========================================================
+           REGLAS ESTRICTAS DE IMPRESIÓN (@media print)
+           ========================================================= */
+        @media print {
+            @page {
+                margin: 8mm;
+            }
+
+            body {
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .rotulo-card {
+                width: 100%;
+                height: 100%;
+                box-sizing: border-box;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .rotulo-card:last-child {
+                page-break-after: auto;
+                break-after: auto;
+             }
+
+            /* Ocultar toda la interfaz de control */
+            .no-print {
+                display: none !important;
+            }
+
+            /* Resetear contenedores principales para que fluyan en páginas */
+            #app-container, #preview-panel, #preview-scroll-area {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            /* IMPRESIÓN A4: 2 Rótulos por hoja */
+            body.print-mode-a4-2 #rotulos-container {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 8mm !important;
+                max-width: 100% !important;
+            }
+            body.print-mode-a4-2 .rotulo-card {
+                height: 132mm !important; /* 2 entran exactos en 297mm con márgenes */
+                border: 3px solid #000 !important;
+                padding: 6mm !important;
+                page-break-inside: avoid !important;
+            }
+            body.print-mode-a4-2 .rotulo-card:nth-child(2n) {
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+
+            /* IMPRESIÓN A4: 4 Rótulos por hoja (2x2 con líneas de corte) */
+            body.print-mode-a4-4 #rotulos-container {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6mm !important;
+                max-width: 100% !important;
+            }
+            body.print-mode-a4-4 .rotulo-card {
+                height: 133mm !important;
+                border: 2.5px solid #000 !important;
+                padding: 4.5mm !important;
+                page-break-inside: avoid !important;
+            }
+            body.print-mode-a4-4 .rotulo-card:nth-child(4n) {
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+
+            /* IMPRESIÓN TÉRMICA: 10x15 cm (1 rótulo por etiqueta) */
+            body.print-mode-termica {
+                width: 100mm !important;
+            }
+            body.print-mode-termica #rotulos-container {
+                display: block !important;
+                width: 100% !important;
+            }
+            body.print-mode-termica .rotulo-card {
+                width: 100% !important;
+                height: 142mm !important;
+                border: 3px solid #000 !important;
+                padding: 4mm !important;
+                margin: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            body.print-mode-termica .rotulo-card:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+        }

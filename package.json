@@ -1,0 +1,10 @@
+{
+  "name": "generador-de-rotulos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generador de rótulos de expedición/despacho",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "npx --yes serve ."
+  }
+}
